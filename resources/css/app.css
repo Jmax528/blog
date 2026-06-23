@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+
+
+#gridArea {
+    grid-template-areas:
+        "a a a"
+        "b c c"
+        "b c c"
+}
+
+#laraNav {
+    grid-area: a;
+    /*@apply dark:bg-gray-800;*/
+
+}
+
+#fluxNav {
+    grid-area: b;
+}
+
+#fluxContent {
+    grid-area: c;
+}
