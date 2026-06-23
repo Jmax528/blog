@@ -5,6 +5,8 @@ use Livewire\Volt\Component;
 
 new class extends Component
 {
+
+    public string $search "";
     /**
      * Log the current user out of the application.
      */
@@ -17,7 +19,7 @@ new class extends Component
 }; ?>
 {{--@fluxAppearance--}}
 
-<nav x-data="{ open: false }" class="border-b border-gray-100">
+<nav x-data="{ open: false }" class="">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-end h-16">
@@ -29,6 +31,11 @@ new class extends Component
                         <h1 class="text-2xl font-bold">Admin Blogs</h1>
                     </div>
                 @endauth
+            </div>
+
+            <div class="block bg-white rounded-md shadow-sm h-6 text-black">
+                <livewire:search />
+                <input wire:model.live.debounce.300ms="search" type="text">
             </div>
 
             <!-- Settings Dropdown / Guest Links -->

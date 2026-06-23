@@ -5,7 +5,6 @@
     <x-blog-nav />
     <div>
         <flux:card id="fluxContent" class="w-full overflow-hidden">
-            <
             <flux:table>
                 <flux:table.columns>
                     <flux:table.column>Title</flux:table.column>
