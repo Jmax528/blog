@@ -14,21 +14,25 @@ class PostController extends Controller
      */
     public function index()
     {
-//        $posts = Post::query()
-//            ->select('id', 'title', 'intro', 'published_at', 'updated_at', 'media',)
-//            ->where('user_id', auth()->id())
-//            ->where('published_at', '<=', now())
-//            ->paginate(2);
-//        $posts = Post::query()->paginate(1);
-        $posts = Post::all();
+        $posts = Post::all()
+            ->where('user_id', auth()->id());
         return view('admin.blogs.index', [
             'posts' => $posts,
-//            'posts' => Post::with('user')->get(),
-            ]);
+        ]);
     }
+
     public function home()
     {
-        $posts = Post::query()->paginate(3);
+        $posts = Post::query()
+            ->where(function ($query) {
+                $query
+                    ->where('published_at', '<=', now())
+                    ->orWhereNull('published_at');
+            })
+            ->orderByDesc('created_at')
+            ->paginate(5);
+
+
         return view('index', [
             'posts' => $posts,
         ]);
@@ -49,11 +53,9 @@ class PostController extends Controller
     {
         $post = new Post();
         return view('admin.blogs.create', [
-            'post' => $post
+            'post' => $post,
         ]);
     }
-
-
 
 
     /**
@@ -67,7 +69,7 @@ class PostController extends Controller
             'published_at' => 'nullable|date',
             'body' => 'required',
             'media' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:20480',
-            'user_id' => 'required|exists:users,id',
+//            'user_id' => 'required|exists:users,id',
         ]);
 
 

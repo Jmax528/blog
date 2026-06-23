@@ -2,14 +2,21 @@
 <div id="gridArea" class="grid">
     <x-blog-nav />
 
-        <flux:table id="fluxContent" :paginate="$posts" class="">
+    <div id="fluxContent">
+        <div id="gridArea2" class="grid">
+
+
+
+
+        <flux:table id="gridArea2" :paginate="$posts" class="">
 
             @foreach($posts as $post)
                 <x-blog-card :post="$post"/>
             @endforeach
         </flux:table>
     </div>
-
+    </div>
+</div>
 {{ $posts->links() }}
 
 @livewireScripts

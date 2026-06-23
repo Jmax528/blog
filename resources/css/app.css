@@ -26,3 +26,8 @@
 #fluxContent {
     grid-area: c;
 }
+
+#gridArea2 {
+    grid-template-areas:
+        "a a a"
+}

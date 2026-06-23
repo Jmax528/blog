@@ -5,6 +5,7 @@
     <x-blog-nav />
     <div>
         <flux:card id="fluxContent" class="w-full overflow-hidden">
+            <
             <flux:table>
                 <flux:table.columns>
                     <flux:table.column>Title</flux:table.column>
@@ -15,7 +16,7 @@
                 @foreach($posts as $post)
                     <flux:table.row>
 
-                    <x-blog-card-body :post="$post" />
+                    <x-blog-table-cells :post="$post" />
                     </flux:table.row>
                 @endforeach
 

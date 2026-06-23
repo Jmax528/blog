@@ -6,7 +6,7 @@
 
 <x-blog-card-head :posts="$posts"/>
 @foreach($posts as $post)
-    <x-blog-card-body />
+    <x-blog-table-cells />
 @endforeach
 
 <x-blog-card-end />
