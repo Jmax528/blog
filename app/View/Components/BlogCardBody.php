@@ -21,6 +21,6 @@ class BlogCardBody extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.blog-card-body');
+        return view('components.blog-table-cells');
     }
 }

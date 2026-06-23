@@ -10,7 +10,7 @@ Route::view('/', 'index')->name('home-blogs');
 
 Route::get('/', [PostController::class, 'home'])->name('home-blogs');
 
-Route::view('dashboard', 'dashboard')
+Route::view('blogs', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 

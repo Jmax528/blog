@@ -15,7 +15,7 @@
                 @foreach($posts as $post)
                     <flux:table.row>
 
-                    <x-blog-card-body :post="$post" />
+                    <x-blog-table-cells :post="$post" />
                     </flux:table.row>
                 @endforeach
 
