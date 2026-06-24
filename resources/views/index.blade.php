@@ -1,7 +1,7 @@
 <x-page-head title="Blogs"/>
 
 <div id="gridArea" class="grid">
-    <x-search-bar />
+{{--    <livewire:layout.navigation />--}}
     <x-blog-nav />
 
     <div id="fluxContent">

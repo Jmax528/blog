@@ -1,7 +1,7 @@
 @props(['post'])
 
 
-<flux:card class="flex flex-col h-[550px] overflow-hidden">
+<flux:card class="blogCard flex flex-col h-[500px] w-5/6 overflow-hidden">
 
     @if($post->media)
         <div class="h-48 flex items-center justify-center overflow-hidden">
@@ -27,9 +27,9 @@
             </p>
         @endif
 
-        <flux:heading class="pb-2 text-balance text-sm">
+        <flux:text class="pb-2 text-sm text-zinc-900 dark:text-zinc-100">
             {{ $post->intro }}
-        </flux:heading>
+        </flux:text>
 
         <div class="line-clamp-6 flex-1 overflow-y-auto rounded p-2 text-sm
             break-words whitespace-pre-wrap hover:bg-[#232226] hover:text-white">

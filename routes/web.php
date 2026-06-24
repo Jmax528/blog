@@ -14,6 +14,12 @@ Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
+Route::post('/logout', function () {
+    Auth::logout();
+    return redirect('/');
+})->name('logout');
+
+
 Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');
