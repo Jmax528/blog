@@ -6,7 +6,7 @@ use Livewire\Volt\Component;
 new class extends Component
 {
 
-    public string $search "";
+//    public string $search "";
     /**
      * Log the current user out of the application.
      */
@@ -17,7 +17,7 @@ new class extends Component
         $this->redirect('/', navigate: true);
     }
 }; ?>
-{{--@fluxAppearance--}}
+@fluxAppearance
 
 <nav x-data="{ open: false }" class="">
     <!-- Primary Navigation Menu -->
@@ -33,10 +33,8 @@ new class extends Component
                 @endauth
             </div>
 
-            <div class="block bg-white rounded-md shadow-sm h-6 text-black">
-                <livewire:search />
-                <input wire:model.live.debounce.300ms="search" type="text">
-            </div>
+
+
 
             <!-- Settings Dropdown / Guest Links -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
@@ -71,12 +69,12 @@ new class extends Component
 
                 @guest
                     <div class="flex items-center gap-4">
-                        <a href="{{ route('login') }}" class="text-sm text-gray-700 hover:text-gray-900">
+                        <a href="{{ route('login') }}" class="text-sm hover:text-gray-300">
                             {{ __('Login') }}
                         </a>
 
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="text-sm text-gray-700 hover:text-gray-900">
+                            <a href="{{ route('register') }}" class="text-sm hover:text-gray-300">
                                 {{ __('Register') }}
                             </a>
                         @endif

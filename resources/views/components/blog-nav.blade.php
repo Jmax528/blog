@@ -1,6 +1,7 @@
-<div id="laraNav">
-    <livewire:layout.navigation />
-</div>
+{{--<div id="laraNav">--}}
+{{--    @livewire('layout.navigation', [], key('main-navigation'))--}}
+{{--</div>--}}
+
 <div id="fluxNav" class="sticky top-0">
     @auth
         <flux:navlist.item href="{{ route('admin.blogs.index') }}">Admin</flux:navlist.item>

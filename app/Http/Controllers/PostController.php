@@ -14,28 +14,13 @@ class PostController extends Controller
      */
     public function index()
     {
-        $posts = Post::all()
-            ->where('user_id', auth()->id());
-        return view('admin.blogs.index', [
-            'posts' => $posts,
-        ]);
+//      dumbed down controller only returns index, data is handled by livewire
+        return view('admin.blogs.index');
     }
 
     public function home()
     {
-        $posts = Post::query()
-            ->where(function ($query) {
-                $query
-                    ->where('published_at', '<=', now())
-                    ->orWhereNull('published_at');
-            })
-            ->orderByDesc('created_at')
-            ->paginate(5);
-
-
-        return view('index', [
-            'posts' => $posts,
-        ]);
+        return view('index');
     }
 
     public function test()

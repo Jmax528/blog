@@ -18,21 +18,21 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     * @param $searchTerm
+//     * @param $searchTerm
      */
-    public function boot($searchTerm): void
+    public function boot(): void
     {
         Schema::defaultStringLength(191);
 
-        Builder::macro('whereLike', function ($attributes, $searchTerm) {
-            return $this->where(function (Builder $query) use ($attributes, $searchTerm) {
-                foreach ((array) $attributes as $attribute) {
-                    $query->orWhere($attribute, 'LIKE', "%{$searchTerm}%");
-                }
-            });
-        });
-        Search::query()
-            ->where(['title' => 'like', 'body' => 'like'] $searchTerm)->get();
+//        Builder::macro('whereLike', function ($attributes, $searchTerm) {
+//            return $this->where(function (Builder $query) use ($attributes, $searchTerm) {
+//                foreach ((array) $attributes as $attribute) {
+//                    $query->orWhere($attribute, 'LIKE', "%{$searchTerm}%");
+//                }
+//            });
+//        });
+//        Search::query()
+//            ->where(['title' => 'like', 'body' => 'like'] $searchTerm)->get();
 
 
     }

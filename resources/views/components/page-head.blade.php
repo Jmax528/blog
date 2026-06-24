@@ -9,4 +9,5 @@
     <title>Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     @fluxAppearance
+    @livewireStyles
 </head>
