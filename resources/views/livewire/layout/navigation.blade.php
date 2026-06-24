@@ -17,7 +17,7 @@ new class extends Component
         $this->redirect('/', navigate: true);
     }
 }; ?>
-@fluxAppearance
+{{--@fluxAppearance--}}
 
 <nav x-data="{ open: false }" class="">
     <!-- Primary Navigation Menu -->
@@ -33,8 +33,10 @@ new class extends Component
                 @endauth
             </div>
 
-
-
+            <div class="flex flex-row bg-white rounded-md shadow-sm h-6 text-black">
+                <livewire:search/>
+                <input wire:model.live.debounce.300ms="search" type="text">
+            </div>
 
             <!-- Settings Dropdown / Guest Links -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
